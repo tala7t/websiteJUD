@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+.staff{
+    @apply bg-gray-100 p-6
+}
+.staff-page-header{
+    @apply text-center mb-10;
+}
+.staff-page-header h1{
+    @apply text-3xl font-bold text-[#182F5A];
+}
+.staff-page-header .staff-page-subtitle{
+    @apply mt-3 text-[#333] text-lg
+}
+.staff-page{
+    @apply grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 
+}
+.staff-card{
+    @apply bg-white rounded-2xl shadow-lg hover:-translate-y-5 duration-500
+}
+.staff-header{
+    @apply bg-[#182F5A] p-6  text-center rounded-t-2xl
+}
+.staff-avatar{
+    @apply w-24 h-24 mx-auto rounded-full bg-white text-[#182F5A] flex items-center justify-center text-3xl font-bold;
+}
+.staff-card h2{
+    @apply mt-4 text-2xl font-bold text-white ;
+}
+.staff-title{
+    @apply text-white
+}
+.staff-body{
+    @apply p-6
+}
+.staff-body .staff-bio{
+    @apply text-gray-600;
+}
+.staff-email a{
+    @apply text-[#182F5A] hover:underline
+}
+.staff-meta{
+    @apply  flex justify-between border-t pt-4 text-sm text-gray-700
+}

@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+.dean {
+   @apply min-h-screen bg-gray-50 flex items-center justify-center p-6;
+}
+
+.dean-content {
+    /* تم الإبقاء على flex-col و min-h لضمان بقاء الزر في الأسفل دائماً */
+    @apply max-w-3xl w-full bg-white shadow-lg rounded-2xl p-8 flex flex-col min-h-[70vh];
+}
+
+.dean-message {
+    @apply text-gray-700 leading-relaxed whitespace-pre-line;
+}
+
+.dean-title {
+    @apply text-2xl font-bold text-blue-800;
+}
+
+.dean-button {
+    @apply flex justify-center mt-auto pt-6; 
+}
+
+.dean-back {
+    @apply px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition;
+}

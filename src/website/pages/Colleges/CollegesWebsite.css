@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+.college{
+    @apply  bg-gray-100 py-12 px-4;
+}
+.college-header{
+    @apply text-center mb-10
+}
+.college-header h2{
+    @apply text-[#182F5A] mb-1
+}
+.college-header .college-into{
+    @apply text-gray-700 text-[18px]
+}
+.college-gride{
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6
+}
+.college-card{
+    @apply bg-white border border-slate-200  shadow-sm cursor-pointer
+           hover:shadow-lg hover:border-[#182F5A] rounded-2xl
+           transition-all duration-500;
+}
+.college-icon{
+    @apply text-8xl flex items-center justify-center text-[#182F5A] m-3
+}
+.college-card h3{
+    @apply text-xl text-gray-700 m-3 text-center
+}
+.college-title{
+    @apply text-gray-600 m-3 text-center text-[15px]
+}

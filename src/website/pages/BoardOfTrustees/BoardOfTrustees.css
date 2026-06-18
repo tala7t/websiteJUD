@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+.boardoftrustees {
+  @apply   bg-gray-100 py-12 px-4;
+}
+
+.boardoftrustees-content {
+  @apply max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8;
+}
+.data-boardoftrustees {
+  @apply bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-xl;
+}
+.data-boardoftrustees img {
+  @apply w-full h-72 object-cover;
+}
+.data-boardoftrustees .title-boardoftrustees{
+  @apply p-6 text-center;
+}
+
+.data-boardoftrustees .title-boardoftrustees h2 {
+  @apply text-2xl font-semibold text-[#1B2431] leading-tight min-h-[64px];
+}
+
+.data-boardoftrustees .title-boardoftrustees p {
+  @apply mt-4 text-[#182F5A] text-base leading-relaxed min-h-[48px];
+}
+
+.boardoftrustees-icon{
+    @apply text-5xl text-[#182F5A];
+}

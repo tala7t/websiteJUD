@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@keyframes ticker {
+  0% {
+    transform: translateX(-100%); /* يتماشى مع اتجاه الـ RTL بشكل سلس */
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.custom-ticker {
+  display: flex;
+  white-space: nowrap;
+  width: max-content; /* يضمن مظهر ممتد للنصوص دون تداخل بالشاشات الصغيرة */
+  animation: ticker 30s linear infinite; /* سرعة مريحة للعين أثناء القراءة */
+}
+
+.custom-ticker:hover {
+  animation-play-state: paused; /* إيقاف مؤقت عند وضع مؤشر الماوس */
+}

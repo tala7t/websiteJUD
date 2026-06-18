@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+.collegeBus-page{
+    @apply  bg-gray-100 p-12
+}
+.collegeBus-page h1{
+    @apply text-center font-bold text-[#182F5A] text-2xl mb-5
+}
+.college-descrition h2{
+    @apply text-[#182F5A] text-lg font-semibold mb-1
+
+}
+.college-descrition .collegeBus-title{
+    @apply text-gray-700 text-[16px] p-2
+}
+.bus-girde{
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-9;
+}
+.bus-girde img{
+    @apply w-full h-72 object-cover rounded-xl shadow-md transform transition duration-300 hover:scale-105
+}
+
+
+.bus-goals h2{
+    @apply text-[#182F5A] text-lg font-semibold mb-7 mt-9
+}
+.goals-list {
+    @apply list-disc list-inside text-gray-700 space-y-2;
+}
+.bus-btn{
+    @apply text-center mt-9
+}
+.return{
+    @apply bg-[#182F5A] text-white px-4 py-2 rounded hover:bg-[#ffc600] transition m-3
+}
+.dean-heroBuss {
+  @apply relative w-full h-[30vh] overflow-hidden mt-9;
+  background-image: url('../../../../assets/website/Colleges/Dean.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.dean-heroBuss::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1;
+}
+.buss-dean {
+  @apply relative z-10 h-full flex flex-col justify-center items-center text-center px-4;
+}
+.buss-dean h1{
+   @apply text-white mt-6 text-4xl md:text-5xl font-bold mb-4
+}
+.buss-btn{
+    @apply bg-[#182F5A] hover:bg-[#ffc600] text-white px-6 py-3 rounded-md transition 
+}
+.mySwiper{
+      width: 100%;
+  padding: 10px 0;
+}
+.civil{
+      display: flex;
+  height: auto !important;
+}
