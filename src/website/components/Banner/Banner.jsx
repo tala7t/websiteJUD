@@ -1,5 +1,5 @@
 import './Banner.css'
-import image from '../../../assets/website/page-banner-6.jpg'
+import image from '../../../assets/website/Banner/image1.png'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 

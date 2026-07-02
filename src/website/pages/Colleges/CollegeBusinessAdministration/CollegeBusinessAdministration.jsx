@@ -84,7 +84,14 @@ const CollegeBusinessAdministration = () => {
                 </div>
 
                 <DoctorsMembers staff={staff}/>
-
+      <div className='view-all-staff-container' style={{ textAlign: 'center', margin: '20px 0' }}>
+    <button 
+        className='dean-btnArch' 
+        onClick={() => navigate('/academics/staff', { state: { departmentIds: collegeDepartments.map(dep => String(dep.id)) } })}
+    >
+        {t("view_all")}
+    </button>
+</div>
                 <div className="dean-heroBuss">
                     <TransitionWhileInterview dir='x' num={isRtl ? 100 : -100}>
                         <div className="buss-dean">

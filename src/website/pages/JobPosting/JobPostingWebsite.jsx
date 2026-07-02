@@ -36,8 +36,22 @@ const JobPostingWebsite = () => {
             <Banner title={t("job_posting")} />
             <div className='jobPosting'>
                 <div className='job-gride'>
-                    {data?.jobs?.map((item, index) => {
-                        // Safely resolve multilingual job details if your API supports them (e.g., item.title_ar / item.title_en)
+                    {data?.jobs
+    ?.filter((item) => {
+        if (!item.deadline) return true;
+
+       const now = new Date().setHours(0,0,0,0);
+const deadline = new Date(item.deadline).setHours(0,0,0,0);
+
+
+       if (isNaN(deadline)) return true;
+ const isOpen =
+      item.status === "open" ||
+      item.status === "مفتوح";
+
+    if (!isOpen) return false;
+        return deadline >= now;
+    }).map((item, index) => {
                         const jobTitle = lang === 'ar' ? (item.title_ar || item.title || item.title_en) : (item.title_en || item.title);
                         const jobDesc = lang === 'ar' ? (item.description_ar || item.description || item.description_en) : (item.description_en || item.description);
                         const jobReqs = lang === 'ar' ? (item.requirements_ar || item.requirements || item.requirements_en) : (item.requirements_en || item.requirements);
@@ -63,14 +77,12 @@ const JobPostingWebsite = () => {
                                     <p>{jobReqs}</p>
                                 </div>
                                 
-                                {(item.status === "open" || item.status === "مفتوح") && (
                                     <button 
                                         className="apply-btn"  
                                         onClick={() => setSelectedJob(item)} 
                                     >
                                         {t("apply_now")}
                                     </button>
-                                )}
                             </div>
                         );
                     })}

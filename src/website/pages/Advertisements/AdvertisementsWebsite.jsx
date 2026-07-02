@@ -4,7 +4,7 @@ import { useAPI } from '../../context/API';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async'; 
 import { useTranslation } from 'react-i18next'; 
-import image from '../../../assets/website/advertisements.png'
+import image from '../../../assets/website/Events/events2.jpg'
 import AdvertisementCard from './AdvertisementCard'; 
 
 const AdvertisementsWebsite = () => {

@@ -24,14 +24,14 @@ const FormComplaints = () => {
     const handelSubmit = async (e) => {
         e.preventDefault();
         
-        if (!formData.sender_name.trim() || !formData.sender_email.trim() || !formData.message.trim()) {
+        if (!formData.sender_name.trim() || !formData.sender_email.trim() || !formData.subject.trim() || !formData.message.trim()) {
             toast.error(t('form_required_fields'));
             return;
         }
 
         setLoading(true);
         try {
-            const res = await axios.post(` https://greedy-bagged-ozone.ngrok-free.dev/api/v1/core/contact/`, formData); 
+            const res = await axios.post(`http://127.0.0.1:8000/api/v1/core/contact/`, formData); 
             
             if (res.status === 201 || res.status === 200) {
                 toast.success(t("form_success"));

@@ -8,21 +8,21 @@ import { useTranslation } from 'react-i18next';
 
 const Footer = () => {
   const { t } = useTranslation();
+    const googleMapsUrl = "https://maps.google.com/?q=جامعة+الجزيرة+الخاصة+غباغب+درعا";
 
   const sitemapLinks = [
     { name: t("footer_home"), path: "/" },
-    { name: t("footer_university"), path: "/core/university" },
-    { name: t("footer_colleges"), path: "/academics/collage" },
-    { name: t("footer_staff"), path: "/news/staff" },
+    { name: t("footer_university"), path: "/university/about" },
+    { name: t("footer_colleges"), path: "/academics/colleges" },
+    { name: t("footer_staff"), path: "/academics/staff" },
     { name: t("footer_events"), path: "/news/events" }
   ];
 
   const sitemapLinks2 = [
     { name: t("footer_programs"), path: "/academics/programs" },
     { name: t("footer_articles"), path: "/news/articles" },
-    { name: t("footer_students"), path: "/Admission/students" },
+    { name: t("footer_students_services"), path: "/Admission/students" },
     { name: t("footer_services"), path: "/services/services" },
-    { name: t("footer_contact"), path: "/core/contact" }
   ];
 
   const supportLinks = [
@@ -73,10 +73,16 @@ const Footer = () => {
 
         <div className="info">
           <h3>{t("footer_contact_us")}</h3>
+
           <ul className='list'>
-            <li><IoLocation/> <span>{t("footer_location")}</span></li>
+            <a href={googleMapsUrl} target='blank'
+                                 rel="noopener noreferrer">
+            <li><IoLocation/> <span>{t("footer_location")}</span></li></a>
             <li><IoCall/> <span>+963 989 662 256</span></li>
+            <a href="mailto:info@jude.edu.sy">
             <li><IoMail/> <span>info@jude.edu.com</span></li>
+            </a>
+            
           </ul>
         </div>
       </div>

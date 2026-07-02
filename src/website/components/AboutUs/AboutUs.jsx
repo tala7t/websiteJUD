@@ -3,15 +3,16 @@ import image from '../../../assets/website/AboutUniversity/about1.jpg';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-
+import { useAPI } from '../../context/API';
 const AboutUs = () => {
     const navigate = useNavigate();
     const { t, i18n } = useTranslation();
-
+const {data}=useAPI()
+const page=data.pages.find((item)=>item.slug === 'About-US')
     const lang = i18n.language === 'ar' ? 'ar' : 'en';
     const siteName = t("site_name");
-    const pageTitle = `${t('about_us') || "About Us"} | ${siteName}`;
-    const pageDesc = t('about_us_description') || "Learn more about our university, our historical background, campus growth, academic focus, and institutional core values.";
+    const pageTitle = `${page.title_ar|| "About Us"} | ${siteName}`;
+    const pageDesc =page.content_ar.split('.')  || "Learn more about our university, our historical background, campus growth, academic focus, and institutional core values.";
 
     return (
         <>

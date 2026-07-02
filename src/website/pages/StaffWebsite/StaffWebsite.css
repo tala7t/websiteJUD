@@ -1,44 +1,59 @@
 @import "tailwindcss";
 
-.staff{
-    @apply bg-gray-100 p-6
+.staff {
+    @apply bg-gray-100 p-6 min-h-screen;
 }
-.staff-page-header{
+.staff-page-header {
     @apply text-center mb-10;
 }
-.staff-page-header h1{
+.staff-page-header h1 {
     @apply text-3xl font-bold text-[#182F5A];
 }
-.staff-page-header .staff-page-subtitle{
-    @apply mt-3 text-[#333] text-lg
+.staff-page-header .staff-page-subtitle {
+    @apply mt-3 text-[#333] text-lg;
 }
-.staff-page{
-    @apply grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 
+.staff-filters {
+    @apply flex flex-col md:flex-row items-center justify-between gap-4 mb-8;
 }
-.staff-card{
-    @apply bg-white rounded-2xl shadow-lg hover:-translate-y-5 duration-500
+.staff-search {
+    @apply w-full md:flex-1 px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-[#182F5A];
 }
-.staff-header{
-    @apply bg-[#182F5A] p-6  text-center rounded-t-2xl
+.staff-select {
+    @apply w-full md:w-64 px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-[#182F5A] bg-white;
 }
-.staff-avatar{
-    @apply w-24 h-24 mx-auto rounded-full bg-white text-[#182F5A] flex items-center justify-center text-3xl font-bold;
+
+.staff-page {
+    @apply grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3;
 }
-.staff-card h2{
-    @apply mt-4 text-2xl font-bold text-white ;
+.staff-card {
+    @apply bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden flex flex-col transition-all duration-300  hover:shadow-2xl hover:-translate-y-2;
 }
-.staff-title{
-    @apply text-white
+.staff-header {
+    @apply bg-[#182F5A] py-6 px-6 text-center rounded-t-2xl flex flex-col items-center justify-center;
 }
-.staff-body{
-    @apply p-6
+
+
+.name-overlay {
+    @apply   bg-[#182f5ae6] text-white text-[20px] py-1 px-1 truncate font-medium text-center;
+  
 }
-.staff-body .staff-bio{
-    @apply text-gray-600;
+
+.staff-title {
+    @apply text-white mt-3 text-sm font-medium;
 }
-.staff-email a{
-    @apply text-[#182F5A] hover:underline
+.staff-body {
+    @apply p-6 flex-grow flex flex-col justify-between;
 }
-.staff-meta{
-    @apply  flex justify-between border-t pt-4 text-sm text-gray-700
+.staff-bio {
+    @apply text-gray-600 text-sm leading-relaxed;
 }
+.staff-email {
+    @apply mt-4;
+}
+.staff-email a {
+    @apply text-[#182F5A] hover:underline text-sm font-semibold;
+}
+.staff-meta {
+    @apply mt-4 border-t pt-4  text-sm text-gray-700 flex justify-between items-center ;
+}
+

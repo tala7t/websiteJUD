@@ -74,7 +74,14 @@ const CollegeInformationEngineering = () => {
                 </div>
                 
                 <DoctorsMembers staff={staff}/>
-                
+                <div className='view-all-staff-container' style={{ textAlign: 'center', margin: '20px 0' }}>
+    <button 
+        className='dean-btnArch' 
+        onClick={() => navigate('/academics/staff', { state: { departmentIds: collegeDepartments.map(dep => String(dep.id)) } })}
+    >
+        {t("view_all")}
+    </button>
+</div>
                 <div className="dean-heroInfo">
                     <TransitionWhileInterview num={-100} dir='x'>
                         <div className="info-dean">

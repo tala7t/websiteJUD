@@ -51,11 +51,17 @@ const LibraryWebsite = () => {
     window.open(bookUrl, '_blank', 'noopener,noreferrer');
   };
 
-  const filteredBooks = data?.libraries?.filter((item) => {
-    const matchesCategory = selectFilter === "" || item.location === selectFilter;
-    const matchesSearch = item.name?.toLowerCase().includes(search.toLowerCase());
-    return matchesCategory && matchesSearch;
-  }) || [];
+const filteredBooks = (data?.libraries || []).filter((item) => {
+  const matchesCategory =
+    !selectFilter || item.location?.trim() === selectFilter.trim();
+
+  const matchesSearch =
+    (item.name || "")
+      .toLowerCase()
+      .includes(search.trim().toLowerCase());
+
+  return matchesCategory && matchesSearch;
+});
 
   const toggleBooks = () => {
     setExpanded(prev => !prev);
@@ -65,7 +71,9 @@ const LibraryWebsite = () => {
   const siteName = t("site_name");
   const pageTitle = `${t("banner_library") || "Digital Library"} | ${siteName}`;
   const pageDesc = t("library_subtitle") || "Browse and download academic textbooks, research publications, and college references.";
-
+  const categories = [...new Set(
+  (data?.libraries || []).map((item) => item.location)
+)];
   return (
     <>
       <Helmet>
@@ -81,7 +89,6 @@ const LibraryWebsite = () => {
       <Banner title={t("banner_library")} />
       
       <div className='libraryWebsite'>
-        {/* تم جعل حركة الـ x مرنة بناءً على اتجاه اللغة */}
         <motion.div 
           initial={{ x: isRtl ? 100 : -100, opacity: 0 }} 
           animate={{ x: 0, opacity: 1 }} 
@@ -99,15 +106,18 @@ const LibraryWebsite = () => {
               value={search} 
               onChange={(e) => setsearch(e.target.value)} 
             />
-            <select value={selectFilter} onChange={(e) => setSelectFilter(e.target.value)}>
-              <option value="">{t("all_departments")}</option>
-              <option value="Informatics Engineering">{t("informatics_engineering")}</option>
-              <option value="Pharmacy">{t("pharmacy")}</option>
-              <option value="Civil Engineering">{t("civil_engineering")}</option>
-              <option value="Research">{t("research")}</option>
-              <option value="Architectural Engineering">{t("architectural_engineering")}</option>
-              <option value="Business Administration">{t("business_administration")}</option>
-            </select>
+        <select
+  value={selectFilter}
+  onChange={(e) => setSelectFilter(e.target.value)}
+>
+  <option value="">{t("all_departments")}</option>
+
+  {categories.map((category) => (
+    <option key={category} value={category}>
+      {category}
+    </option>
+  ))}
+</select>
 
             <div className='best-icon' onClick={() => setShowFavorite(!showFavorite)}>
               <span>{favorite.length}</span>
@@ -154,18 +164,17 @@ const LibraryWebsite = () => {
                   return (
                     <div className="library-card" key={book.id || index}>
                       <div className="card-image">
-                        {/* يفضل سحب الصورة من قاعدة البيانات إن وجدت وإلا نضع الافتراضية */}
                         <img src={book.image || image1} alt={book.name || 'Library reference book'} />
                       </div>
                       <div className="card-body">
                         <h3 className="card-title">{t("university_name")}</h3>
                         
-                        {/* تعديل هيكلية الأزرار لمنع تداخل الأحداث والضغط الخاطئ */}
                         <div className="card-actions flex items-center justify-between gap-2 mt-3">
                           <button 
                             className="card-btn flex items-center justify-center gap-2 flex-1"
-                            onClick={() => handleDownload(book.file_url || book.link, book.name)}
-                          >
+onClick={() => handleDownload(
+  book.access_url || book.file_url || book.link
+)}                          >
                             <span className="truncate">{book.name}</span>
                             <FaDownload className="icon-btn flex-shrink-0" />
                           </button>

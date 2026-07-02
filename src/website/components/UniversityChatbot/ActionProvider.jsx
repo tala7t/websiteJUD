@@ -2,79 +2,125 @@ import React from 'react';
 
 const ActionProvider = ({ createChatBotMessage, setState, children }) => {
 
-  // دالة مساعدة لمعرفة هل المستخدم يتحدث الإنجليزية بناءً على آخر رسالة له
-  const detectLanguage = (prevUtterance) => {
-    const text = prevUtterance?.message || "";
-    // فحص إذا كان النص يحتوي على حروف إنجليزية
-    return /[a-zA-Z]/.test(text);
-  };
+const detectLanguage = (prevUtterance) => {
+const text = prevUtterance?.message || "";
+return /[a-zA-Z]/.test(text);
+};
 
-  // 1. رد القبول والتسجيل
-  const handleAdmission = () => {
-    setState((prev) => {
-      const isEnglish = detectLanguage(prev.messages[prev.messages.length - 1]);
-      const messageText = isEnglish
-        ? "To register at the university, you must submit your original high school certificate along with a copy of your ID to the Admission and Registration Department. Admission is currently open!"
-        : "للتسجيل في الجامعة، يجب تقديم الشهادة الثانوية الأصلية مع صورة الهوية إلى قسم القبول والتسجيل. التقديم متاح حالياً!";
-      
-      const message = createChatBotMessage(messageText);
-      return { ...prev, messages: [...prev.messages, message] };
-    });
-  };
+const addMessage = (text) => {
+const message = createChatBotMessage(text);
 
-  // 2. رد الكليات
-  const handleFaculties = () => {
-    setState((prev) => {
-      const isEnglish = detectLanguage(prev.messages[prev.messages.length - 1]);
-      const messageText = isEnglish
-        ? "The university includes distinguished faculties such as: Engineering & IT, Business Administration, and Medical Sciences."
-        : "تضم الجامعة كليات متميزة مثل: الهندسة وتقنية المعلومات، إدارة الأعمال، والعلوم الطبية.";
-      
-      const message = createChatBotMessage(messageText);
-      return { ...prev, messages: [...prev.messages, message] };
-    });
-  };
 
-  // 3. رد الرسوم والمصاريف
-  const handleFees = () => {
-    setState((prev) => {
-      const isEnglish = detectLanguage(prev.messages[prev.messages.length - 1]);
-      const messageText = isEnglish
-        ? "Fees vary depending on the selected college and major. You can download the full fees guide from the Financial Affairs page on our website."
-        : "تختلف الرسوم بحسب الكلية والتخصص المختار. يمكنك تحميل دليل الرسوم الكامل من صفحة الشؤون المالية على الموقع.";
-      
-      const message = createChatBotMessage(messageText);
-      return { ...prev, messages: [...prev.messages, message] };
-    });
-  };
+setState((prev) => ({
+  ...prev,
+  messages: [...prev.messages, message],
+}));
 
-  // 4. رد في حال لم يفهم البوت الكلمة
-  const handleUnknown = () => {
-    setState((prev) => {
-      const isEnglish = detectLanguage(prev.messages[prev.messages.length - 1]);
-      const messageText = isEnglish
-        ? "Sorry, I didn't quite understand your inquiry. Please type one of the following keywords: (admission, faculties, fees)."
-        : "عذراً، لم أفهم استفسارك بدقة. يرجى كتابة إحدى الكلمات المفتاحية التالية: (تسجيل، كليات، مصاريف).";
-      
-      const message = createChatBotMessage(messageText);
-      return { ...prev, messages: [...prev.messages, message] };
-    });
-  };
 
-  return (
-    <div>
-      {React.Children.map(children, (child) => {
-        return React.cloneElement(child, {
-          actions: {
-            handleAdmission,
-            handleFaculties,
-            handleFees,
-            handleUnknown
-          },
-        });
-      })}
-    </div>
-  );
+};
+
+// التسجيل
+const handleAdmission = () => {
+setState((prev) => {
+const isEnglish = detectLanguage(
+prev.messages[prev.messages.length - 1]
+);
+
+
+  const text = isEnglish
+    ? "To register at the university, you must submit your high school certificate and ID copy to the Admission Department."
+    : "للتسجيل في الجامعة يجب تقديم الشهادة الثانوية وصورة الهوية إلى قسم القبول والتسجيل.";
+
+  const message = createChatBotMessage(text);
+
+  return {
+    ...prev,
+    messages: [...prev.messages, message],
+  };
+});
+
+
+};
+
+// الكليات
+const handleFaculties = () => {
+addMessage(
+`الكليات المتوفرة في الجامعة:
+
+• هندسة المعلوماتية
+• الصيدلة
+• الهندسة المعمارية
+• الهندسة المدنية
+• إدارة الأعمال`
+);
+};
+
+// هندسة المعلوماتية
+const handleInformationEngineering = () => {
+addMessage(
+"هندسة المعلوماتية تشمل البرمجة، تطوير البرمجيات، الذكاء الاصطناعي، الشبكات وقواعد البيانات."
+);
+};
+
+// الصيدلة
+const handlePharmacyCollege = () => {
+addMessage(
+"كلية الصيدلة تركز على العلوم الصيدلانية، الكيمياء الدوائية، والصيدلة السريرية."
+);
+};
+
+// الهندسة المدنية
+const handleCivilEngineering = () => {
+addMessage(
+"الهندسة المدنية تهتم بتصميم وتنفيذ الطرق والجسور والأبنية والمنشآت الهندسية."
+);
+};
+
+// إدارة الأعمال
+const handleBusinessAdministration = () => {
+addMessage(
+"إدارة الأعمال تشمل التسويق، المحاسبة، الإدارة المالية، الموارد البشرية وريادة الأعمال."
+);
+};
+
+// الهندسة المعمارية
+const handleArchitecturalEngineering = () => {
+addMessage(
+"الهندسة المعمارية تهتم بتصميم المباني والتخطيط العمراني والجوانب الجمالية والإنشائية."
+);
+};
+
+// الرسوم
+const handleFees = () => {
+addMessage(
+"تختلف الرسوم حسب الكلية والتخصص. يرجى مراجعة قسم الشؤون المالية لمعرفة الرسوم المحدثة."
+);
+};
+
+// غير معروف
+const handleUnknown = () => {
+addMessage(
+"عذراً، لم أفهم طلبك. جرّب كتابة: تسجيل، كليات، صيدلة، معلوماتية، عمارة، مدني، إدارة أعمال، مصاريف."
+);
+};
+
+return ( <div>
+{React.Children.map(children, (child) => {
+return React.cloneElement(child, {
+actions: {
+handleAdmission,
+handleFaculties,
+handleFees,
+handleUnknown,
+handleInformationEngineering,
+handlePharmacyCollege,
+handleCivilEngineering,
+handleBusinessAdministration,
+handleArchitecturalEngineering,
+},
+});
+})} </div>
+);
 };
 
 export default ActionProvider;

@@ -11,7 +11,7 @@ import Loading from '../Loading/Loading'
 
 const WebsiteLayout = () => {
     const { menu } = useData();
-    const { fetchEvents, fetchAdvertisements, fetchArticles} = useAPI();
+    const { fetchEvents, fetchAdvertisements, fetchArticles,fetchPage} = useAPI();
     const {loading, setLoading} = useData()
 
     useEffect(() => {
@@ -20,7 +20,7 @@ const WebsiteLayout = () => {
             await fetchEvents('?page=1&page_size=10&ordering=-event_date');
             await fetchAdvertisements('?page=1&page_size=10&ordering=-publish_date');
             await fetchArticles('?page=1&page_size=10&ordering=-publish_date');
-
+await fetchPage()
              setLoading(false);
         }
         getData()

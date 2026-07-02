@@ -8,7 +8,7 @@
  @apply text-[#182F5A]  text-2xl font-bold  mb-6 text-center
 }
 .about-container{
- @apply max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-16 mt-12;
+ @apply max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center gap-8 md:gap-16 mt-12;
 }
 .section-left{
   @apply w-full md:w-1/2 ;

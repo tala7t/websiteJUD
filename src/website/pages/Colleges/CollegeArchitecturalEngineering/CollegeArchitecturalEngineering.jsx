@@ -26,7 +26,7 @@ const CollegeArchitecturalEngineering = () => {
     const staff = data?.staff?.filter((st) => 
         collegeDepartments.some((dep) => String(st.department) === String(dep.id))
     ) || [];
-
+    console.log(staff)
     if (!college) {
         return (
             <div style={{ padding: "100px 20px", textAlign: "center", fontSize: "18px" }}>
@@ -75,6 +75,14 @@ const CollegeArchitecturalEngineering = () => {
                 </div>
 
                 <DoctorsMembers staff={staff}/>
+                      <div className='view-all-staff-container' style={{ textAlign: 'center', margin: '20px 0' }}>
+    <button 
+        className='dean-btnArch' 
+        onClick={() => navigate('/academics/staff', { state: { departmentIds: collegeDepartments.map(dep => String(dep.id)) } })}
+    >
+        {t("view_all")}
+    </button>
+</div>
 
                 <TransitionWhileInterview dir='x' num={-100}>
                     <div className="dean-heroArch">

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'; // استيراد hook التر�
 import { Helmet } from 'react-helmet-async'; // 1. استيراد Helmet لدعم SEO
 import Banner from '../../components/Banner/Banner'; 
 import image1 from '../../../assets/website/AboutUniversity/about1.jpg'; 
-import image2 from '../../../assets/website/AboutUniversity/about2.jpg'; 
+import image2 from '../../../assets/website/AboutUniversity/about2.png'
 import immage3 from '../../../assets/website/AboutUniversity/imageVision.jpg'; 
 import './AboutUniversity.css';
 import { useAPI } from '../../context/API';

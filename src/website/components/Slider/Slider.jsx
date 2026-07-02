@@ -10,11 +10,11 @@ import 'swiper/css';
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
+import { useNavigate } from 'react-router-dom';
 const Slider = () => {
     const [activeIndex, setActiveIndex] = useState(0);
     const { t, i18n } = useTranslation();
-    
+    const navigate=useNavigate()
     const currentLang = i18n.language;
     const isRtl = currentLang === 'ar';
 
@@ -95,9 +95,9 @@ const Slider = () => {
                                                     </motion.p>
                                                     <motion.ul variants={itemVariants} className="flex justify-center md:justify-start">
                                                         <li>
-                                                            <a className="main-btn inline-block" href="#">
+                                                            <button className="main-btn inline-block" onClick={()=>navigate('university/about')}>
                                                                 {t('read_more')}
-                                                            </a>
+                                                            </button>
                                                         </li>
                                                     </motion.ul>
                                                 </motion.div>

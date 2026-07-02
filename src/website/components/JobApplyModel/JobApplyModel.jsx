@@ -39,7 +39,7 @@ const JobApplyModel = ({ job }) => {
         dataToSend.append("job", job.id);                   
 
         try {
-            const response = await axios.post(` https://greedy-bagged-ozone.ngrok-free.dev/api/v1/careers/applications/`, dataToSend, {
+            const response = await axios.post(`http://127.0.0.1:8000/api/v1/careers/applications/`, dataToSend, {
                 headers: {
                     'Content-Type': 'multipart/form-data' 
                 }

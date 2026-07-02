@@ -1,21 +1,64 @@
-@import "tailwindcss";
-
-@keyframes ticker {
+@keyframes tickerLoopRight {
   0% {
-    transform: translateX(-100%); /* يتماشى مع اتجاه الـ RTL بشكل سلس */
+    transform: translateX(0);
   }
   100% {
-    transform: translateX(100%);
+    transform: translateX(-33.33%);
   }
 }
-
-.custom-ticker {
-  display: flex;
-  white-space: nowrap;
-  width: max-content; /* يضمن مظهر ممتد للنصوص دون تداخل بالشاشات الصغيرة */
-  animation: ticker 30s linear infinite; /* سرعة مريحة للعين أثناء القراءة */
+@keyframes tickerLoopLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(33.33%);
+  }
+}
+.ticker-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
 }
 
-.custom-ticker:hover {
-  animation-play-state: paused; /* إيقاف مؤقت عند وضع مؤشر الماوس */
+.ticker-track {
+  display: flex;
+  white-space: nowrap;
+  will-change: transform;
+  gap: 1rem;
+}
+
+[dir="rtl"] .ticker-track {
+    transform-origin: right;
+      animation: tickerLoopRight 18s linear infinite;
+
+
+}
+
+[dir="ltr"] .ticker-track {
+    transform-origin: left;
+          animation: tickerLoopLeft 18s linear infinite;
+
+
+}
+
+.ticker-item {
+  display: flex;
+  align-items: center;
+  margin: 0 1rem;
+  font-size: 14px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #facc15;
+  border-radius: 50%;
+  margin:0 10px;
+  box-shadow: 0 0 8px #facc15;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
 }

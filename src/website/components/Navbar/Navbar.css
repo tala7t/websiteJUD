@@ -1,7 +1,7 @@
 @import "tailwindcss";
  
 .navbar {
-    @apply z-50 bg-white w-full max-xl:py-5 -top-[200px] duration-1000;}
+    @apply z-100 bg-white w-full max-xl:py-5 -top-[200px] duration-1000;}
 .navbar.scrolled {
     @apply fixed top-0 left-0 right-0 shadow-lg bg-white/95 backdrop-blur-sm;
 }

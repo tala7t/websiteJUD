@@ -11,14 +11,14 @@ import { useTranslation } from 'react-i18next';
 
 const CollegeWrapper = () => {
     const { id } = useParams();
-    const { fetchColleges, data, fetchDepartment, fetchStaff } = useAPI();
+    const { fetchColleges, data, fetchDepartments, fetchStaff } = useAPI();
     const { t, i18n } = useTranslation();
 
     useEffect(() => {
         const getData = async () => {
             try {
                 await fetchColleges();
-                await fetchDepartment();
+                await fetchDepartments();
                 await fetchStaff();
             } catch (error) {
                 console.error("Error fetching university data:", error);
@@ -26,7 +26,7 @@ const CollegeWrapper = () => {
         };
             
         getData();
-    }, [fetchColleges, fetchDepartment, fetchStaff]);
+    }, []);
 
     const lang = i18n.language === 'ar' ? 'ar' : 'en';
     const currentCollege = data?.colleges?.find((col) => String(col.id) === String(id));

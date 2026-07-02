@@ -82,7 +82,8 @@ const Navbar = () => {
             title: t('nav_admission'),
             links: [
                 { name: t('nav_students-services'), path: '/admission/students' },
-                { name: t('nav_application_info'), path: '/admission/application-info' }
+                { name: t('nav_application_info'), path: '/admission/application-info' },
+                {name: t('nav_application_info'),  path: '/application'}
             ]
         },
         {

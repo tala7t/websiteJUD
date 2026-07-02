@@ -13,7 +13,7 @@ const DepartmentWebsite = () => {
     const [selectedDept, setSelectedDept] = useState(null); 
     const { data, fetchDepartments} = useAPI();
     const [isLoading, setIsLoading] = useState(true);
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     useEffect(() => {
         const loadData = async () => {
             try {
@@ -100,11 +100,13 @@ const DepartmentWebsite = () => {
             college.toLowerCase().includes(search)
         );
     });
+    const lang = i18n.language === 'ar' ? 'ar' : 'en';
 
     return (
         <>
             <Helmet>
                 <title>{t("academic_departments_title")}</title>
+                                <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} />
                 <meta name="description" content={t("academic_departments_description")} />
                 <meta name="keywords" content={t("academic_departments_keywords")} />
             </Helmet>

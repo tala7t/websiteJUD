@@ -50,6 +50,86 @@
   "nav_services_list": "Services",
   "nav_library": "Library",
 
+  "search_found": "Page found.",
+  "search_redirect": "Redirecting...",
+  "search_not_found": "No matching results found.",
+
+"faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Browse through our most frequent questions for quick answers",
+    "search_placeholder": "Search for your question here...",
+    "clear_btn": "Clear",
+    "no_results": "No results match your current search 🔎",
+    "no_results_sub": "Try using different keywords",
+    "cta_title": "Didn't find what you were looking for?",
+    "cta_desc": "Our academic support team is ready to help you directly at any time",
+    "cta_btn": "Contact Technical Support",
+    "seo_suffix": "University FAQs",
+    "seo_title_default": "FAQs & Academic Inquiries | Student Portal",
+    "seo_desc_default": "Instant and comprehensive answers to the most common questions regarding admission, registration, university housing, and student services.",
+    "seo_keywords": "FAQs, admission and registration, university housing, course registration, academic support",
+    "items": [
+      { "q": "How do I apply for admission?", "a": "Through the electronic admission portal by filling out the official registration form within the specified deadlines." },
+      { "q": "How do I register for courses?", "a": "By logging into the academic student portal and selecting the available course sections." },
+      { "q": "Is university housing available?", "a": "Yes, the university provides fully equipped housing for both male and female students according to approved regulations." },
+      { "q": "What are the external transfer requirements?", "a": "Transferring requires the cumulative GPA to be above the specified limit, approval from the respective department, and seat availability." }
+    ]
+  },"support": {
+    "title": "Technical Support",
+    "subtitle": "Facing a technical or academic issue? Submit the details and our support team will respond as soon as possible.",
+    "name_label": "Full Name",
+    "name_placeholder": "Enter your full name...",
+    "email_label": "Email Address",
+    "email_placeholder": "example@domain.com",
+    "message_label": "Issue Details or Inquiry",
+    "message_placeholder": "Write your message or explain the problem you are facing in detail...",
+    "submit_btn": "Submit Ticket",
+        "submit_btn_loding":"Sending ...",
+
+    "seo_title": "Technical Support & Helpdesk | University Portal",
+    "seo_desc": "Contact the technical support team to resolve technical and academic issues, submit inquiries, and get assistance for students and faculty members.",
+    "seo_keywords": "technical support, academic helpdesk, solve problems, support tickets, contact us",
+    "subject_label": "Subject",
+    "subject_placeholder": "Enter the subject of your message"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "subtitle": "At the university, we are committed to protecting your personal data, ensuring its confidentiality, and explaining how it is handled across our digital platforms.",
+    "seo_title": "Privacy Policy & Data Confidentiality | University Portal",
+    "seo_desc": "Read the university privacy policy to learn about how student and user data is collected, utilized, and protected according to advanced security standards.",
+    "seo_keywords": "privacy policy, data confidentiality, data protection, student data, information security",
+    "items": [
+      { "t": "Data Collection", "d": "We collect necessary student data to provide educational services and improve academic performance." },
+      { "t": "Data Usage", "d": "The collected data is used strictly for educational and administrative purposes within the university, and is never shared with unauthorized external parties." },
+      { "t": "Data Security", "d": "We implement advanced protection systems and certified encryption protocols to guarantee the security of your information and prevent unauthorized access." }
+    ]
+  },
+  "policies": {
+    "title": "University Policies & Regulations",
+    "subtitle": "The guide to academic and behavioral rules that govern campus life, ensuring a fair and respectful learning environment for all.",
+    "seo_title": "Academic Policies & Regulations | University Portal",
+    "seo_desc": "Review the official university policies and regulations, including student conduct codes, academic integrity guidelines, anti-plagiarism rules, and attendance policies.",
+    "seo_keywords": "university regulations, conduct codes, academic integrity, anti-plagiarism, attendance policy",
+    "rules": [
+      "Commitment to proper campus conduct",
+      "Strict prohibition of cheating and plagiarism",
+      "Adherence to attendance and punctuality regulations",
+      "Respect for faculty members and fellow peers"
+    ]
+  },
+ "documentation": {
+    "title": "Documentation & Guides Center",
+    "subtitle": "Official manuals and comprehensive documents explaining registration steps, job applications, and student services.",
+    "view_link": "View Guide Center",
+    "seo_title": "Admissions, Careers & Student Manuals | University Portal",
+    "seo_desc": "Explore official university manuals: academic admission and registration steps, the comprehensive student handbook, and career application guidelines for faculty and staff positions.",
+    "seo_keywords": "admissions and registration, student handbook, apply for jobs, university careers, admission requirements, student services",
+    "items": [
+      { "icon": "📝", "t": "Admissions & Registration Guide", "d": "A detailed walkthrough of creating a new account, uploading required documents, and selecting programs via the e-admission portal.", "link" :"/application" },
+      { "icon": "🎓", "t": "Student Handbook", "d": "The comprehensive reference guide for student rights, responsibilities, services, campus activities, and facility locations.",  "link" :"/admission/students"  },
+      { "icon": "💼", "t": "Careers & Employment Manual", "d": "Guidelines for applying to available academic and administrative job openings, attaching resumes, and passing interviews.", "link": "/careers/job-posting" }
+    ]
+  },
   
   "footer_description": "AlJazeera University opens its doors to ambitious minds worldwide. We foster innovation, critical thinking, and global citizenship. Whether beginning or advancing your academic journey, you will find a supportive community dedicated to excellence.",
 
@@ -61,7 +141,7 @@
 
   "footer_programs": "Programs",
   "footer_articles": "Articles",
-  "footer_students": "Students",
+  "footer_students_services": "Students Services",
   "footer_services": "Services",
   "footer_contact": "Contact",
 
@@ -345,7 +425,7 @@
     "students_services": "Student Services",
 
       "services": "Services",
-  "university_activities": "University Activities",
+  "university_activities": "University Services",
 
     "show_more": "Show more",
   "show_less": "Show less",
@@ -403,7 +483,7 @@
   "no_search_results": "No results match your search...",
   "study_duration": "Study Duration",
   "close": "Close",
-  "academic_departments_title": "Academic Departments | Future University",
+  "academic_departments_title": "Academic Departments | Aljazeera Private University",
   "academic_departments_description": "Explore the academic departments available at our university, from engineering and pharmacy to management and information technology.",
 
     "academic_departments_keywords": "Pharmacy, Civil Engineering, Architectural Engineering, Information Engineering, Management",
@@ -420,11 +500,11 @@
     "no_results": "No programs match the current search criteria...",
      "search_academic_programs": "Search academic programs",
 
-         "title_program": "Academic Programs & Degrees | Future University",
+         "title_program": "Academic Programs & Degrees | Aljazeera Private University",
     "description-program": "Explore academic programs and degrees available for bachelor and master students and learn about study plans for all majors.",
-    "keywords": "academic programs, bachelor, master, university majors, study plan, future university",
+    "keywords": "academic programs, bachelor, master, university majors, study plan, Aljazeera Private University",
 
-      "site_name": "Future University",
+      "site_name": "Aljazeera Private University",
   "search_for": "Search for",
   "advertisements_page_title": "Advertisements",
   "advertisements_page_desc": "Browse the latest published advertisements",
@@ -475,8 +555,34 @@
   "fill_all_fields_error": "Please fill in all fields and upload your CV.",
   "submit_success_message": "Your application has been submitted successfully!",
   "submit_error_message": "Something went wrong while sending data.",
-  "submission_failed": "Submission failed"
+  "submission_failed": "Submission failed",
 
+    "description": "Complete the form below and upload the required file.",
+    "student": "Student Name",
+    "student_placeholder": "Enter student name",
+    "program": "Program",
+    "program_placeholder": "Enter program name",
+    "file": "Application File",
+    "file_help": "Accepted formats: PDF, DOC, DOCX",
+    "submit": "Submit Application",
+    "latest_advertisements_desc": "Stay updated with the latest articles, news, and activities.",
+    "Application submitted successfully":"Application submitted successfully",
+    "Failed to submit application":"Failed to submit application",
+      "academic_faculties": "Academic Faculties",
+  "academic_faculties_subtitle": "Click \"View Details\" to see requirements and fees for each faculty.",
+  "selected": "Selected",
+  "view_details": "View Details",
+  "close_details": "Close Details",
+  "requirements": "Requirements",
+  "application_procedure": "Application Procedure",
+  "tuition_fees": "Tuition Fees",
+  "academic_calendar": "Academic Calendar",
+  "usd_annually": "USD / Annually",
+  "apply": "Apply",
+  "select_faculty_message": "Please select a faculty from above to display its specific admission details, requirements and fees.",
+  "program_not_found": "Program not found or not selected correctly",
+   "search_staff": "Search staff...",
+"view_all":"View All"
 
 
 

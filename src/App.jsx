@@ -21,7 +21,6 @@ import StudentGuide from './website/pages/Students/StudentGuide/StudentGuide'
 import StudentServices from './website/pages/Students/StudentServices/StudentServices'
 import ExamInstructions from './website/pages/Students/ExamInstructions/ExamInstructions'
 import DepartmentWebsite from './website/pages/Departments/DepartmentWebsite'
-import ApplicationInfoWebsite from './website/pages/ApplictionInfo/ApplictionInfoWebsite'
 import MessageDean from './website/pages/Colleges/MessageDean/MessageDean'
 import ArticlesDetails from './website/components/ArticlesDetails/ArticlesDetails'
 import EventDeatils from './website/components/EventDetails/EventDetails'
@@ -30,14 +29,23 @@ import CollegeWrapper from './website/pages/Colleges/CollegeWrapper'
 import Articles from './website/pages/Articles/Articles'
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next'
-import SearchResults from './website/components/SearchResults/SearchResults'
-import UniversityChatbot from './website/components/UniversityChatbot/UniversityChatbot'
+import UniversityChatbot from './website/components/UniversityChatbot/UniversityChatbot';
+import PrivacyPolicy from './website/pages/HelpCenter/PrivacyPolicy';
+import FAQs from './website/pages/HelpCenter/FAQs';
+import Support from './website/pages/HelpCenter/Support';
+import Application from './website/pages/ApplictionInfo/Application';
+import Policies from './website/pages/HelpCenter/Policies'
+import Documentation from './website/pages/HelpCenter/Documentation'
 function App() {
       const { i18n } = useTranslation();
 
-  useEffect(() => {
-    document.documentElement.dir =
-      i18n.language === 'ar' ? 'rtl' : 'ltr';
+useEffect(() => {
+    // تحديد الاتجاه بناءً على اللغة الحالية
+    const currentDir = i18n.language === "ar" ? "rtl" : "ltr";
+    
+    // تطبيق الاتجاه واللغة على وسم الـ html الرئيسي للمتصفح
+    document.documentElement.dir = currentDir;
+    document.documentElement.lang = i18n.language;
   }, [i18n.language]);
   
     return (
@@ -52,7 +60,6 @@ function App() {
                     <Route path='university/vision' element={<Vision/>}/>
                     <Route path='university/council' element={<UniversityCouncil/>}/>
                     <Route path='university/trustees' element={<BoardOfTrustees/>}/>
-<Route path='/search-results' element={<SearchResults/>}/>
                     <Route path='/services/services' element={<ServicesWebsite/>}/>
                     <Route path='/services/library' element={<LibraryWebsite/>}/>
 
@@ -75,7 +82,13 @@ function App() {
                     <Route path='/student-guide' element={<StudentGuide/>}/>
                     <Route path='/student-services' element={<StudentServices/>}/>
                     <Route path='/exam-instructions' element={<ExamInstructions/>}/>
-                    <Route path='/admission/application-info' element={<ApplicationInfoWebsite/>}/>
+                    <Route path='/application' element={<Application/>}/>
+
+                    <Route path='/privacy' element={<PrivacyPolicy/>}/>
+                    <Route path='/faqs' element={<FAQs/>}/>
+                    <Route path='/policy' element={<Policies/>}/>
+                    <Route path='/support' element={<Support/>}/>
+                    <Route path='/documentation' element={<Documentation/>}/>
                 </Route>
             </Routes>
             <UniversityChatbot/>

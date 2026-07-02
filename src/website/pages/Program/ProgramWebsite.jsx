@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Banner from "../../components/Banner/Banner";
 import { motion, AnimatePresence } from "framer-motion";
-import { HiOutlineBookOpen, HiOutlineBadgeCheck, HiOutlineSearch } from "react-icons/hi";
+import { HiOutlineBookOpen, HiOutlineBadgeCheck} from "react-icons/hi";
 import { Helmet } from "react-helmet-async";
 import './ProgramWebsite.css';
 import { useAPI } from "../../context/API";
@@ -14,7 +14,7 @@ const ProgramWebsite = () => {
     const [filterLevel, setFilterLevel] = useState("all");
     const navigate = useNavigate();
     const { data, fetchPrograms } = useAPI(); 
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     useEffect(() => {
         if (fetchPrograms) {
@@ -33,17 +33,20 @@ const ProgramWebsite = () => {
         return matchesLevel && matchesSearch;
     });
 
+    const lang = i18n.language === 'ar' ? 'ar' : 'en';
+
     return (
         <>
 
             <Helmet>
                 <title>{t("title_program")}</title>
+             <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} />
                 <meta name="description" content={t("description_program")} />
                 <meta name="keywords" content= {t( "keywords")} />
                 <link rel="canonical" href={window.location.href} />
             </Helmet>
 
-            <Banner title={t("programs.title")} />
+            <Banner title={t("title")} />
             
 
             <main className="program-container">
@@ -51,12 +54,12 @@ const ProgramWebsite = () => {
                 <section className="controls-section" aria-labelledby="search-heading">
                     <h1 id="search-heading" className="sr-only visually-hidden">{t("search_academic_programs")}</h1>
                     
-                    <div className="search-box">
-                        <HiOutlineSearch className="icon" />
+                      <div className='search-wrapper'>
                         <input 
-                            type="text" 
-                            placeholder= {t("search")} 
-                            value={searchTerm} 
+                            type='text'
+                            placeholder={t("search_events_placeholder") || "Search events..."}
+                            className="search-input"
+                            value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
                     </div>

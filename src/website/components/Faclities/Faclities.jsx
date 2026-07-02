@@ -49,9 +49,11 @@ const Faclities = () => {
                 style={{ backgroundImage: `url(${image})` }} 
                 dir={isRtl ? 'rtl' : 'ltr'}
             >
-                <div className="w-full h-full flex flex-col lg:flex-row items-stretch min-h-[550px]">
+                <div className="absolute inset-0 bg-slate-950/20 z-0"></div>
+
+                <div className="w-full h-full flex flex-col lg:flex-row items-center min-h-[550px] relative z-10">
                     
-                    <div className="w-full lg:w-1/2 flex justify-center items-center p-8 relative z-10">
+                    <div className="w-full lg:w-1/2 flex justify-center items-center p-8 min-h-[300px] lg:min-h-full">
                         <button
                             className="fac-video-popup-trigger focus:outline-none"
                             onClick={() => setShowVideo(true)}
@@ -64,7 +66,7 @@ const Faclities = () => {
 
                         {showVideo && (
                             <div className="fac-pure-modal fixed inset-0 z-50 flex items-center justify-center p-4">
-                                <div className="fac-modal-overlay absolute inset-0 bg-black/70" onClick={() => setShowVideo(false)}></div>
+                                <div className="fac-modal-overlay absolute inset-0 bg-black/50" onClick={() => setShowVideo(false)}></div>
                                 <div className="fac-modal-body relative bg-black rounded-2xl overflow-hidden w-full max-w-3xl z-10 shadow-2xl">
                                     <button 
                                         className="fac-modal-close absolute top-4 right-4 text-white text-xl z-20 bg-black/40 hover:bg-black/80 w-8 h-8 rounded-full flex items-center justify-center transition-colors" 
@@ -86,7 +88,7 @@ const Faclities = () => {
                         )}
                     </div>
 
-                    <div className="w-full lg:w-1/2 fac-colleges-dark-column flex items-center bg-slate-900/80 backdrop-blur-sm">
+                    <div className="w-full lg:w-1/2 fac-colleges-dark-column flex items-center bg-slate-900/90 lg:bg-slate-900/80 backdrop-blur-sm h-full min-h-[550px]">
                         <div className="fac-inner-content-wrapper w-full p-8 md:p-12">
                             <div className="fac-title-header mb-6">
                                 <h3 className="text-2xl md:text-3xl font-bold text-white border-b-2 border-amber-500 pb-2 inline-block">

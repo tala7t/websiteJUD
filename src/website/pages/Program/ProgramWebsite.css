@@ -8,13 +8,14 @@
     @apply flex flex-col md:flex-row justify-between items-center gap-6 mb-12;
 }
 
-.search-box {
-    @apply bg-[#eee] p-6 rounded-lg mt-4 flex items-center gap-4 justify-between relative;
+.search-wrapper {
+  @apply max-w-md mx-auto 
 }
 
-.search-box input {
-    @apply bg-white w-[70%] p-2 rounded-lg transition border border-gray-300 outline-none mr-2 
-    
+.search-input {
+  @apply w-full px-5 py-3 rounded-full bg-gray-50 border border-gray-200 
+         text-gray-800 placeholder-gray-400 outline-none transition-all duration-300
+         focus:bg-white focus:border-[#182F5A] focus:ring-4 focus:ring-blue-100 shadow-sm;
 }
 
 .search-box .icon {
